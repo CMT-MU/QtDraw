@@ -376,3 +376,21 @@ def test_clear_does_not_remove_actors_by_name(widget, monkeypatch):
     monkeypatch.setattr(pyvista.Renderer, "remove_actor", remove_actor)
     widget.clear_data()
     assert by_name == []
+
+
+# ==================================================
+def test_poly_array_does_not_simplify(monkeypatch):
+    # a constant is detected without sympy's is_constant(), which calls simplify (slow for a long polynomial).
+    import numpy as np
+    import sympy as sp
+    from qtdraw.util.basic_object import _str_poly_array
+
+    def fail(*args, **kwargs):
+        raise AssertionError("is_constant() was called.")
+
+    monkeypatch.setattr(sp.Expr, "is_constant", fail)
+    xyz = np.array([[1.0, 0, 0], [0, 0, 1.0], [0, 0, -1.0]])
+    assert np.allclose(_str_poly_array("2", xyz, size=-1.0), [2, 2, 2])
+    assert np.allclose(_str_poly_array("0.5*sqrt(3)", xyz, size=-1.0), [np.sqrt(3) / 2] * 3)
+    poly = "0.12346*x**2 - 0.23457*y**2 + 0.34568*z**2 + 0.45679*x*z - 0.5679*x*y"
+    assert np.allclose(_str_poly_array(poly, xyz, size=-1.0), [0.12346, 0.34568, 0.34568])
