@@ -77,7 +77,7 @@ def _str_poly_array(poly, xyz, var=["x", "y", "z"], size=1.0):
     poly = poly.replace("SQ", "sqrt")
     ex = str_to_sympy(poly)
 
-    if ex.is_constant():  # for const.
+    if not ex.free_symbols:  # for const. (is_constant() calls simplify, which is slow for a long polynomial).
         fv = np.full(xyz.shape[0], float(ex))
     else:
         x, y, z = xyz.T
