@@ -547,20 +547,25 @@ def _delete_temporary_widget(widget):
 
 
 # ==================================================
-def create_qtdraw_file(filename, callback):
+def create_qtdraw_file(filename, callback, formatted=True):
     """
     Create QtDraw file as background.
 
     Args:
         filename (str): full filename.
         callback (function): callback to draw objects, f(widget).
+        formatted (bool, optional): format the file by black (if available) ?
+
+    Note:
+        - the callback may also save other files with widget.save(): drawing many files in one widget is much faster
+          than calling this function for each file (creating and closing a widget takes a few seconds).
     """
     filename = Path(filename).absolute()  # before the callback, which may change the current directory.
     app = get_qt_application()
     widget = PyVistaWidget(off_screen=True)
     try:
         callback(widget)
-        widget.save(str(filename))
+        widget.save(str(filename), formatted)
     finally:
         _delete_temporary_widget(widget)
     app.quit()
@@ -2411,12 +2416,14 @@ class PyVistaWidget(QtInteractor):
         self._backup = copy.deepcopy(all_data)
 
     # ==================================================
-    def save(self, filename):
+    def save(self, filename, formatted=True):
         """
         save all info.
 
         Args:
             filename (str): file name, relative to the current directory.
+            formatted (bool, optional): format the file by black (if available) ? False skips it, e.g. when many files
+                are written by a script (black runs as a subprocess for each file).
 
         Note:
             - data file names of isosurfaces are made relative to the directory of the file, and data given
@@ -2454,7 +2461,9 @@ class PyVistaWidget(QtInteractor):
         # write.
         file = file.as_posix()
         header = "\nQtDraw data file in Python dict format.\n"
-        text = format_text('"""' + header + '"""\n' + str(self._backup) + "\n")
+        text = '"""' + header + '"""\n' + str(self._backup) + "\n"
+        if formatted:
+            text = format_text(text)
         write_text_atomic(file, text)
 
         self.write_info(f"* write to {file}.")

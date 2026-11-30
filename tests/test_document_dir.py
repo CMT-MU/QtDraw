@@ -322,3 +322,25 @@ def test_failed_save_after_one_data_file_was_written(app, tmp_path, monkeypatch)
     assert not app.is_modified()
     assert (tmp_path / "out" / "m1.dat").exists() and (tmp_path / "out" / "m2.dat").exists()
     assert "m1.dat" in existing.read_text()
+
+
+def test_save_without_formatting(qapp, tmp_path, monkeypatch):
+    # formatted=False skips black, and the file is read back to the same document.
+    from qtdraw.core import pyvista_widget as pw
+
+    calls = []
+    original = pw.format_text
+    monkeypatch.setattr(pw, "format_text", lambda text: calls.append(text) or original(text))
+
+    def callback(w):
+        w.add_site(position="[0,0,0]", name="A")
+        w.add_orbital(shape="x*y", position="[0.5,0,0]", name="B")
+        w.save(str(tmp_path / "raw.qtdw"), formatted=False)
+
+    pw.create_qtdraw_file(str(tmp_path / "fmt.qtdw"), callback)  # the last one is formatted (default).
+    assert len(calls) == 1
+    pw.create_qtdraw_file(str(tmp_path / "raw2.qtdw"), lambda w: w.add_site(), formatted=False)
+    assert len(calls) == 1
+    raw, fmt = read_dict(str(tmp_path / "raw.qtdw")), read_dict(str(tmp_path / "fmt.qtdw"))
+    assert raw["data"] == fmt["data"]
+    assert (tmp_path / "raw2.qtdw").exists()
