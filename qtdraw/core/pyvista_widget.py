@@ -957,7 +957,7 @@ class PyVistaWidget(QtInteractor):
 
         Note:
             - if keyword is None, default value is used.
-            - if length is negative, norm of direction multiplied by |length| is used.
+            - if length is negative, norm of direction multiplied by ``|length|`` is used.
         """
         row_data = self.set_common_row_data("vector", opacity, position, cell, name, label, margin, show, show_label)
 
