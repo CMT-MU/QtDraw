@@ -8,7 +8,7 @@ The main window of **QtDraw** is the following, which has the main and control p
 
 ![sample.jpg](fig/sample.jpg)
 
-The bar at the bottom shows short messages on the left for a few seconds (e.g. a file saved, an object that is not drawn, undo, a MultiPie group, a warning), and the version on the right. The messages are also kept in the `Info` window, and the warnings and errors in the `Log` window (`Window` menu).
+The bar at the bottom shows short messages on the left for a few seconds (e.g. a file saved, an object that is not drawn, undo, a MultiPie group, a warning), and the version and the copyright on the right. The messages are also kept in the `Info` window, and the warnings and errors in the `Log` window (`Window` menu).
 
 ## Create and Edit Object
 
@@ -38,7 +38,7 @@ The `File` menu opens (Ctrl+O, Cmd+O on macOS), reopens one of the last 10 files
 
 The `Edit` menu undoes (Ctrl+Z, Cmd+Z on macOS) and redoes (Ctrl+Y or Ctrl+Shift+Z depending on the platform, Cmd+Shift+Z on macOS) changes of objects, unit cell, range and MultiPie group. The camera, view settings and preferences are not changed by undo or redo. Opening a file starts a new history; saving keeps it. `Clear` removes all objects without asking, and can be undone. `DataSet` opens the table of all objects (as the `e` key), and `Preferences` the preferences (in the application menu on macOS).
 
-The `View` menu sets the view direction (Ctrl+1 to Ctrl+6 for +x, +y, +z, -x, -y, -z, Ctrl+0 for the default; Cmd on macOS) switches parallel projection, grid, scalar bar, clip and repeat, converts to non-repeat, and chooses the axis and cell display, as the panel does.
+The `View` menu sets the view direction (Ctrl+1 to Ctrl+6 for +x, +y, +z, -x, -y, -z, Ctrl+0 for the default; Cmd on macOS), switches parallel projection, grid, scalar bar, clip and repeat, converts to non-repeat, and chooses the axis and cell display, as the panel does.
 
 The `Window` menu shows the messages of QtDraw (`Info`) and the log of warnings and errors with their time (`Log`; it is not opened by a warning, so look at it when something is not drawn as expected), and the internal data for checking a drawing: the camera, the raw data of all objects, the actor names, the status and the preferences (`Camera`, `Data`, `Actor`, `Status`, `Preference`).
 

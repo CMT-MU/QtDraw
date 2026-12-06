@@ -2177,9 +2177,7 @@ class QtDraw(Window):
     # ==================================================
     def exec(self):
         """
-        Execute QtDraw.
-
-        :meta private:
+        Execute QtDraw: in a script, show the window until it is closed (not needed in Jupyter).
         """
         self.app.exec()
 
@@ -2251,8 +2249,6 @@ class QtDraw(Window):
             category (str): category.
             key (str): status key.
             value (Any): value.
-
-        :meta private:
         """
         self.pyvista_widget.update_preference(category, key, value)
         self._update_panel()
