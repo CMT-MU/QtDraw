@@ -2412,7 +2412,7 @@ class QtDraw(Window):
 
         Note:
             - if keyword is None, default value is used.
-            - if length is negative, norm of direction multiplied by |length| is used.
+            - if length is negative, norm of direction multiplied by ``|length|`` is used.
         """
         self.pyvista_widget.add_vector(
             direction,

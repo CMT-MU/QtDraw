@@ -372,7 +372,7 @@ def create_vector(
         - (vtk.PolyData) -- arrow object.
 
     Note:
-        - if length is negative, norm of direction multiplied by |length| is used.
+        - if length is negative, norm of direction multiplied by ``|length|`` is used.
     """
     shaft_resolution = detail["shaft_resolution"]
     tip_resolution = detail["tip_resolution"]

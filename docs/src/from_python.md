@@ -30,4 +30,5 @@ Data files of isosurfaces (e.g. `add_isosurface(data="grid.dat")`) are relative 
 .. autoclass:: qtdraw.core.qtdraw_app.QtDraw
    :members:
    :exclude-members: staticMetaObject
+   :no-index:
 ```
