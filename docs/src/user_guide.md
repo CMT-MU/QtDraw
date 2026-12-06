@@ -164,7 +164,7 @@ win.add_orbital(position="[0,0,0]", shape="x*y", size=0.5, color="coolwarm")
 | --- | --- |
 | `shape` | polynomial of the surface on which the arrows are put (`1`: a sphere) |
 | `vector` | polynomials of the vector field, `[vx,vy,vz]` |
-| `size` | size of the surface; a negative value normalizes the shape |
+| `size` | size of the surface; a negative value scales the shape by \|`size`\| |
 | `range` | range of $\theta$ and $\phi$ in degrees |
 | `division` | numbers of arrows in $\theta$ and $\phi$ |
 | `length`, `width`, `offset` | size of each arrow |

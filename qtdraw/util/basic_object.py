@@ -481,7 +481,7 @@ def create_stream(
 
     Note:
         - if theta_phi_range/division is None, default is used.
-        - if size is negative, shape is normalized.
+        - if size is negative, shape is multiplied by ``|size|`` (not normalized).
     """
     if division is None:
         division = detail["theta_phi_division"]
@@ -1090,7 +1090,7 @@ def create_stream_data(
         - (vtk.PolyData) -- orbital object with "vector" and "vector_abs".
 
     Note:
-        - if size is negative, shape is normalized.
+        - if size is negative, shape is multiplied by ``|size|`` (not normalized).
     """
     stream_vec = create_orbital_data(shape, surface=surface, size=size, spherical_plot=spherical_plot, point_size=None)
     vec_norm = np.linalg.norm(vector, axis=1)
