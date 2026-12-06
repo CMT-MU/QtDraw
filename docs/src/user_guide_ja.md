@@ -168,7 +168,7 @@ win.add_orbital(position="[0,0,0]", shape="x*y", size=0.5, color="coolwarm")
 | --- | --- |
 | `shape` | 矢印を置く曲面の多項式（`1` なら球） |
 | `vector` | ベクトル場の多項式 `[vx,vy,vz]` |
-| `size` | 曲面の大きさ。負の値なら形を規格化する |
+| `size` | 曲面の大きさ。負の値なら、形を \|`size`\| 倍する |
 | `range` | $\theta$ と $\phi$ の範囲（度） |
 | `division` | $\theta$ 方向と $\phi$ 方向の矢印の数 |
 | `length`、`width`、`offset` | 各矢印の大きさ |
